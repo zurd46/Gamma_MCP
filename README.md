@@ -2,6 +2,8 @@
 
 MCP Server for the [Gamma.app](https://gamma.app) API (v1.0). Create presentations, documents, webpages and social media posts directly from any MCP-compatible AI assistant.
 
+**Live on Railway:** `https://gamma-mcp-server-production-ab58.up.railway.app`
+
 ## Features
 
 - **generate_content** – Create new presentations, documents, webpages or social posts
@@ -9,6 +11,15 @@ MCP Server for the [Gamma.app](https://gamma.app) API (v1.0). Create presentatio
 - **get_generation_status** – Poll the status of a generation
 - **list_themes** – Browse and search Gamma themes
 - **list_folders** – Browse and search your folders
+
+## Transports
+
+| Transport | Endpoint | Protocol |
+|-----------|----------|----------|
+| SSE (legacy) | `/sse` + `/messages` | MCP 2024-11-05 |
+| Streamable HTTP | `/mcp` | MCP 2025-11-25 |
+| stdio | (local only) | – |
+| Health check | `/health` | HTTP GET |
 
 ## Security
 
@@ -30,9 +41,33 @@ npm install
 npm run build
 ```
 
-### 3. Configure in Claude Desktop
+### 3. Use the remote server (Railway)
 
-Add to your `claude_desktop_config.json`:
+#### Claude Desktop (SSE)
+
+```json
+{
+  "mcpServers": {
+    "gamma": {
+      "url": "https://gamma-mcp-server-production-ab58.up.railway.app/sse"
+    }
+  }
+}
+```
+
+#### Claude Code (SSE)
+
+```json
+{
+  "mcpServers": {
+    "gamma": {
+      "url": "https://gamma-mcp-server-production-ab58.up.railway.app/sse"
+    }
+  }
+}
+```
+
+### 4. Use locally (stdio)
 
 ```json
 {
@@ -48,28 +83,39 @@ Add to your `claude_desktop_config.json`:
 }
 ```
 
-### 4. Configure in Claude Code
+## Railway Deployment
 
-Add to your `.claude/settings.json`:
+### Prerequisites
 
-```json
-{
-  "mcpServers": {
-    "gamma": {
-      "command": "node",
-      "args": ["C:/Github/mcp/mcp_server/Gamma_MCP/dist/index.js"],
-      "env": {
-        "GAMMA_API_KEY": "sk-gamma-your-key-here"
-      }
-    }
-  }
-}
+```bash
+npm install -g @railway/cli
+railway login
+```
+
+### Deploy
+
+```bash
+cd Gamma_MCP
+railway init --name "Gamma-MCP-Server"
+railway service link "Gamma-MCP-Server"
+railway variables --set "GAMMA_API_KEY=sk-gamma-your-key"
+railway domain
+railway up
+```
+
+### Re-deploy after changes
+
+```bash
+railway up
 ```
 
 ## Development
 
 ```bash
-# Run in dev mode (no build needed)
+# Local HTTP mode
+PORT=3000 GAMMA_API_KEY=sk-gamma-xxx npm run dev
+
+# Local stdio mode
 GAMMA_API_KEY=sk-gamma-xxx npm run dev
 ```
 
