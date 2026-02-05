@@ -7,7 +7,8 @@
       "Bash(npx tsc:*)",
       "Bash(railway version:*)",
       "Bash(xargs cat:*)",
-      "Bash(git init:*)"
+      "Bash(git init:*)",
+      "Bash(railway:*)"
     ]
   }
 }
