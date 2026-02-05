@@ -1,0 +1,31 @@
+{
+  "name": "gamma-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP Server for Gamma.app API - Create presentations, documents, webpages and social media posts",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "gamma-mcp-server": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "express": "^4.21.2",
+    "cors": "^2.8.5",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.1",
+    "@types/express": "^5.0.0",
+    "@types/cors": "^2.8.17",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

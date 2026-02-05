@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:developers.gamma.app)",
+      "Bash(dir:*)",
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(railway version:*)",
+      "Bash(xargs cat:*)",
+      "Bash(git init:*)"
+    ]
+  }
+}
