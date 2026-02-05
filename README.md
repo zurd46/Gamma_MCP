@@ -2,7 +2,7 @@
 
 MCP Server for the [Gamma.app](https://gamma.app) API (v1.0). Create presentations, documents, webpages and social media posts directly from any MCP-compatible AI assistant.
 
-**Live on Railway:** `https://gamma-mcp-server-production-ab58.up.railway.app`
+**Live on Railway:** `https://gammcp.impulsai.ch`
 
 ## Features
 
@@ -49,7 +49,7 @@ npm run build
 {
   "mcpServers": {
     "gamma": {
-      "url": "https://gamma-mcp-server-production-ab58.up.railway.app/sse"
+      "url": "https://gammcp.impulsai.ch/sse"
     }
   }
 }
@@ -61,7 +61,7 @@ npm run build
 {
   "mcpServers": {
     "gamma": {
-      "url": "https://gamma-mcp-server-production-ab58.up.railway.app/sse"
+      "url": "https://gammcp.impulsai.ch/sse"
     }
   }
 }

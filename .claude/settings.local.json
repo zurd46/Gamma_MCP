@@ -8,7 +8,10 @@
       "Bash(railway version:*)",
       "Bash(xargs cat:*)",
       "Bash(git init:*)",
-      "Bash(railway:*)"
+      "Bash(railway:*)",
+      "Bash(nslookup:*)",
+      "Bash(TOKEN=\"rw_Fe26.2**c0e5916f109bbbebde5defd452db3ae07e21416a356118f959e8c2f25e8c5742*5dDn3Egv11Zk43fG8-AFfg*uJV1T2KDTixeu7NHTDQJTwZa4zwi2SqAvvzH5etawzq3IGVMu0-Ok-THyGObWTezEu6yATgDFYOFzGwfzVZSCQ*1770845327971*a8318cca82f21191eb19312b6af7df1a7015d637cd90f6dc998dbbbcdae36e48*f-JJG1JG3o4qTE0lhmIjYhlsiM5uQBy8dpOtMylpNU0\")",
+      "Bash(__NEW_LINE_7f29615c09107714__ curl -s -X POST https://backboard.railway.app/graphql/v2 -H \"Content-Type: application/json\" -H \"Authorization: Bearer $TOKEN\" -d '{\"\"query\"\":\"\"{ customDomainAvailable\\(domain: \\\\\"\"gammcp.impulsai.ch\\\\\"\"\\) { available message } }\"\"}')"
     ]
   }
 }
